@@ -60,7 +60,6 @@ For a quick overview of the codebases, the standalone repository links are liste
 
 ### Innovation & Research
 * [innovation-assistant-skill](https://github.com/grapeot/innovation-assistant-skill) — Structured innovation engine (SIT + Think Bigger) as executable pipelines
-* [fact-check-report-sources](https://github.com/grapeot/fact-check-report-sources) — Fact-check Markdown citations and render an interactive source-audit page
 
 ### Agent Daemon & Devops
 * [process-launcher](https://github.com/grapeot/process-launcher) — macOS HTTP process launcher bypass
