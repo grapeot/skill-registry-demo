@@ -60,6 +60,7 @@
 
 ### 创新与研究
 * [innovation-assistant-skill](https://github.com/grapeot/innovation-assistant-skill) — 结构化创新引擎（SIT + Think Bigger），可执行流水线
+* [fact-check-report-sources](https://github.com/grapeot/fact-check-report-sources) — 核查 Markdown 引用并生成交互式来源审计页面
 
 ### Agent 运行基础设施
 * [process-launcher](https://github.com/grapeot/process-launcher) — macOS 本地 HTTP 进程守护服务
