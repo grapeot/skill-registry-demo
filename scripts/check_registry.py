@@ -13,6 +13,10 @@ AI_SESSION_SEARCH_URL = "https://github.com/grapeot/context-infrastructure/blob/
 CHATGPT_OAUTH_URL = "https://github.com/grapeot/chat-gpt-oauth-skill"
 FACT_CHECK_REPORT_URL = "https://github.com/grapeot/fact-check-report"
 GROUP_ORDER = ("intake", "analyze", "output", "infra", "best")
+FACT_CHECK_SEARCH_TERMS = {
+    "EN": ("fact-checking", "citation verification", "paywall", "evidence review"),
+    "ZH": ("事实核查", "引用验证", "付费墙", "证据审查"),
+}
 
 
 def read(name: str) -> str:
@@ -121,6 +125,11 @@ def main() -> int:
                         f"{label} {group} group advertises {advertised_group_count} "
                         f"skills but has {actual_by_group[group]} rows"
                     )
+        for term in FACT_CHECK_SEARCH_TERMS[label]:
+            if term not in html:
+                failed.append(
+                    f"{label} page search metadata is missing Fact Check term: {term}"
+                )
 
     failed.extend([
         name for name, ok in [
