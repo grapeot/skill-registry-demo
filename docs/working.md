@@ -4,6 +4,10 @@
 
 ### 2026-07-16
 
+- Added `fact-check-report` as a bilingual Analyze & Research repository entry, marked as also producing an Output artifact. The skill assigns source inspection and evidence judgment to agents while deterministic Python inventories citations, validates the JSON ledger, and renders the interactive HTML review.
+- Verified the canonical source is public, MIT-licensed, contains only synthetic examples, exposes a root `SKILL.md`, and passes four focused tests plus Codex skill validation.
+- Updated both showcase totals to 43, the Analyze & Research group to 08, and all sequence numbers to remain contiguous.
+- Extended registry checks to require the canonical repository in both READMEs and both HTML projections. Automated registry and public-content checks plus semantic source review found no private paths, credentials, private endpoints, customer context, or proprietary examples; named human functional and privacy approvals remain required before merge.
 - Added `chat-gpt-oauth-skill` as a bilingual Infrastructure repository entry for local ChatGPT Plus/Pro browser PKCE, plaintext token lifecycle, refresh, and a minimal Codex request.
 - Marked the integration as an owner-only compatibility experiment with an unstable private endpoint, not recommended for production.
 - Updated both showcase totals to 42, the Infrastructure group to 08, and all sequence numbers to remain contiguous.
