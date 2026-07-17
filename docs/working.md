@@ -4,10 +4,6 @@
 
 ### 2026-07-16
 
-- Added `fact-check-skill` as a bilingual Best Practices repository entry for auditing Markdown citation access and claim support, then deterministically rendering an interactive evidence-review report.
-- Updated both showcase totals to 43 and the Best Practices group to 10 while preserving contiguous sequence numbers.
-- Extended registry checks to require the canonical repository in both READMEs and both HTML projections.
-- Recorded the source repository's passing automated tests, deterministic wheel-install smoke test, browser interaction/responsive checks, and agent privacy review; human functional and privacy approvals remain required before merge.
 - Added `chat-gpt-oauth-skill` as a bilingual Infrastructure repository entry for local ChatGPT Plus/Pro browser PKCE, plaintext token lifecycle, refresh, and a minimal Codex request.
 - Marked the integration as an owner-only compatibility experiment with an unstable private endpoint, not recommended for production.
 - Updated both showcase totals to 42, the Infrastructure group to 08, and all sequence numbers to remain contiguous.
