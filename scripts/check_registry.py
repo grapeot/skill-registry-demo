@@ -11,6 +11,12 @@ REGISTRY_LIFECYCLE_URL = "https://github.com/grapeot/skills/blob/master/skills/s
 AI_SESSION_EXPORT_URL = "https://github.com/grapeot/ai_session_export"
 AI_SESSION_SEARCH_URL = "https://github.com/grapeot/context-infrastructure/blob/main/rules/skills/ai_session_search_archive.md"
 CHATGPT_OAUTH_URL = "https://github.com/grapeot/chat-gpt-oauth-skill"
+FACT_CHECK_REPORT_URL = "https://github.com/grapeot/fact-check-report"
+GROUP_ORDER = ("intake", "analyze", "output", "infra", "best")
+FACT_CHECK_SEARCH_TERMS = {
+    "EN": ("fact-checking", "citation verification", "paywall", "evidence review"),
+    "ZH": ("事实核查", "引用验证", "付费墙", "证据审查"),
+}
 
 
 def read(name: str) -> str:
@@ -44,6 +50,18 @@ def group_counts(html: str) -> list[int]:
     """Return the per-group counts shown next to each group heading."""
     return [int(x) for x in re.findall(
         r'color:#aeb6c1;">(\d+)</span>', html)]
+
+
+def group_row_counts(html: str) -> dict[str, int]:
+    """Count rows physically rendered inside each workflow group."""
+    starts = list(re.finditer(
+        r'<div class="sk-group" data-group="([^"]+)">', html
+    ))
+    counts: dict[str, int] = {}
+    for index, match in enumerate(starts):
+        end = starts[index + 1].start() if index + 1 < len(starts) else len(html)
+        counts[match.group(1)] = html.count('class="sk-row"', match.end(), end)
+    return counts
 
 
 def sequence_numbers(html: str) -> list[int]:
@@ -95,6 +113,23 @@ def main() -> int:
             failed.append(
                 f"{label} page group counters sum to {sum(gc)} but there are {rows} rows"
             )
+        elif len(gc) != len(GROUP_ORDER):
+            failed.append(
+                f"{label} page has {len(gc)} group counters; expected {len(GROUP_ORDER)}"
+            )
+        else:
+            actual_by_group = group_row_counts(html)
+            for group, advertised_group_count in zip(GROUP_ORDER, gc, strict=True):
+                if advertised_group_count != actual_by_group[group]:
+                    failed.append(
+                        f"{label} {group} group advertises {advertised_group_count} "
+                        f"skills but has {actual_by_group[group]} rows"
+                    )
+        for term in FACT_CHECK_SEARCH_TERMS[label]:
+            if term not in html:
+                failed.append(
+                    f"{label} page search metadata is missing Fact Check term: {term}"
+                )
 
     failed.extend([
         name for name, ok in [
@@ -116,6 +151,8 @@ def main() -> int:
             ("Chinese README links AI Session Search", AI_SESSION_SEARCH_URL in readme_zh),
             ("English README links ChatGPT OAuth", CHATGPT_OAUTH_URL in readme_en),
             ("Chinese README links ChatGPT OAuth", CHATGPT_OAUTH_URL in readme_zh),
+            ("English README links Fact Check Report", FACT_CHECK_REPORT_URL in readme_en),
+            ("Chinese README links Fact Check Report", FACT_CHECK_REPORT_URL in readme_zh),
             ("Registry lifecycle skill exists",
              (ROOT / "skills/skill_registry_lifecycle.md").is_file()),
             ("Agent instructions require the registry lifecycle skill",
@@ -138,6 +175,10 @@ def main() -> int:
              has_one_copy_and_link(index_en, CHATGPT_OAUTH_URL)),
             ("Chinese page has one copy button and direct link for ChatGPT OAuth",
              has_one_copy_and_link(index_zh, CHATGPT_OAUTH_URL)),
+            ("English page has one copy button and direct link for Fact Check Report",
+             has_one_copy_and_link(index_en, FACT_CHECK_REPORT_URL)),
+            ("Chinese page has one copy button and direct link for Fact Check Report",
+             has_one_copy_and_link(index_zh, FACT_CHECK_REPORT_URL)),
             ("English and Chinese pages expose the same localized GitHub skills",
              {canonical_skill_url(url) for url in repo_urls_from_buttons(index_en)}
              == {canonical_skill_url(url) for url in repo_urls_from_buttons(index_zh)}),
